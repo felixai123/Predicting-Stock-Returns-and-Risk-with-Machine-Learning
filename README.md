@@ -1,11 +1,11 @@
 # Rendement en risico van aandelen voorspellen met machine learning
 
-**Vraag:** kan machine learning het rendement en het risico van aandelen beter voorspellen dan een simpele methode?
+Kan machine learning het rendement en het risico van aandelen beter voorspellen dan een simpele methode?
 
-**Antwoord:** rendement niet aantoonbaar, risico wel. Bij risico was een gewone lineaire regressie iets beter dan LightGBM.
+**Conclusie:** rendement niet aantoonbaar, risico wel. Bij risico was een gewone lineaire regressie iets beter dan LightGBM.
 
-## Resultaat 1: rendement
-Over 130 maanden (2016 tot en met 2026) was de voorspelkracht (IC) van ridge en LightGBM ongeveer 0. Alle 100 aandelen kopen gaf de beste verhouding tussen rendement en risico.
+## Rendement
+Over 130 maanden (2016 tot en met 2026) was de IC van ridge en LightGBM ongeveer 0. Alle 100 aandelen kopen gaf de beste verhouding tussen rendement en risico.
 
 | Model | Gem. IC | t-waarde | Rendement per jaar | Sharpe (rf = 0) | Max. drawdown | Omzet per maand |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,10 +16,10 @@ Over 130 maanden (2016 tot en met 2026) was de voorspelkracht (IC) van ridge en 
 
 ![Vermogensontwikkeling](figuren/vermogen.png)
 
-Resultaten zijn na kosten. Ridge haalde iets meer rendement dan het universum, maar met een volatiliteit van 23,3% tegen 15,4%.
+Ridge haalde iets meer rendement dan het universum, maar met een volatiliteit van 23,3% tegen 15,4%.
 
 ## Resultaat 2: sectorneutraal
-Het gewone model gokte op sectoren. Door elk aandeel alleen met zijn eigen sector te vergelijken, ging de Sharpe van ridge van 0,83 naar 1,11 en de IC van 0,000 naar 0,017 (t = 1,48). Dat verschil is niet statistisch aangetoond.
+Vervolgens heb ik elk aandeel alleen met zijn eigen sector vergeleken, hierdoo ging de Sharpe van ridge van 0,83 naar 1,11 en de IC van 0,000 naar 0,017. Dit kan toeval zijn, want t-waarde van het verschil was maar 1,27.
 
 ## Resultaat 3: risico
 
@@ -31,20 +31,20 @@ Het gewone model gokte op sectoren. Door elk aandeel alleen met zijn eigen secto
 
 ![Risico](figuren/risico.png)
 
-Beide modellen waren aantoonbaar beter dan de simpele regel (t = -5,21 en -4,35). Lineaire regressie was iets beter dan LightGBM (t = 3,00). Rustige aandelen meer gewicht geven verlaagde de volatiliteit van 15,4% naar 14,7%, maar ook het rendement. De Sharpe daalde licht, van 1,08 naar 1,04.
+Beide modellen waren aantoonbaar beter dan de simpele regel (t = -5,21 en -4,35). Waarbij de simpele regel de volatiliteit van vorige maand als voorspelling te gebruiken. Lineaire regressie was iets beter dan LightGBM (t = 3,00). Rustige aandelen meer gewicht geven verlaagde de volatiliteit van 15,4% naar 14,7%, maar ook het rendement. De Sharpe daalde licht, van 1,08 naar 1,04.
 
 ## Robuustheid van resultaat 1
 - **IC-verschil met de simpele score (95%-interval):** ridge -0,025 tot 0,103, LightGBM -0,010 tot 0,078. Beide intervallen bevatten 0.
-- **Kosten:** het kleine voordeel van ridge ten opzichte van het universum verdwijnt bij ongeveer 50 basispunten, dat van LightGBM al onder de 5.
+- **Kosten:** het kleine voordeel van ridge ten opzichte van het universum verdwijnt bij ongeveer 50 bps, dat van LightGBM al onder de 5.
 - **Portefeuillegrootte:** met 10%, 20% of 30% van de aandelen blijft het beeld hetzelfde.
-- **Placebotest:** met gehusselde rendementen ligt de IC tussen -0,010 en 0,009, dus dicht bij 0 zoals verwacht.
+- **Placebotest:** met gehusselde rendementen ligt de IC tussen -0,010 en 0,009, dus dicht bij 0. 
 - **Look-ahead-test:** factoren veranderen niet als latere koersen worden weggelaten.
 
 ## Aanpak
 - **Data:** ongeveer 100 grote Amerikaanse aandelen, dagkoersen vanaf 2010 (Yahoo Finance), opgeslagen in SQLite.
 - **Factoren:** momentum, afstand tot 52-weeks high, omkering, volatiliteit, beta en illiquiditeit.
 - **Validatie:** walk-forward per jaar vanaf 2016. Een model ziet alleen rendementen die op dat moment al bekend waren.
-- **Backtest:** maandelijks de beste 20%, gelijkgewogen, handel een dag na het signaal, 10 basispunten kosten per verhandelde dollar.
+- **Backtest:** maandelijks de beste 20%, gelijkgewogen, handel een dag na het signaal, 10 bps kosten per verhandelde dollar.
 
 ## Zelf draaien
     pip install -r requirements.txt
@@ -65,6 +65,6 @@ Beide modellen waren aantoonbaar beter dan de simpele regel (t = -5,21 en -4,35)
 - De intervallen zijn breed: een klein voordeel van machine learning is niet aangetoond, maar ook niet uitgesloten.
 - Meerdere varianten getest, dus een goed resultaat kan ook toeval zijn.
 
-De code is gemaakt met hulp van een AI-assistent (Claude).
+Gegenereerd met behulp van het AI-model Claude. 
 
-Studieproject, geen beleggingsadvies.
+

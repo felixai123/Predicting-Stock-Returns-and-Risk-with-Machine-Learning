@@ -1,0 +1,8 @@
+,rendement_jaar,volatiliteit,sharpe_rf0,max_drawdown,info_ratio,sectorgok
+universum,0.1661,0.1544,1.0798,-0.2602,,
+score gewoon,0.1,0.1357,0.773,-0.2096,-0.6397,0.4579
+score neutraal,0.1386,0.1427,0.9871,-0.2365,-0.4655,0.2242
+ridge gewoon,0.1791,0.2327,0.8306,-0.3949,0.2163,0.4172
+ridge neutraal,0.2105,0.189,1.1144,-0.307,0.6724,0.2128
+lgbm gewoon,0.148,0.1801,0.8606,-0.2627,-0.1413,0.339
+lgbm neutraal,0.1697,0.1849,0.948,-0.3279,0.1352,0.2312

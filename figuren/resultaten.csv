@@ -1,0 +1,5 @@
+,rendement_jaar,volatiliteit,sharpe_rf0,max_drawdown,info_ratio,omzet_per_maand
+universum,0.1661,0.1544,1.0798,-0.2602,,0.0256
+score,0.1,0.1357,0.773,-0.2096,-0.6397,0.2804
+ridge,0.1791,0.2327,0.8306,-0.3949,0.2163,0.3151
+lgbm,0.148,0.1801,0.8606,-0.2627,-0.1413,0.5031

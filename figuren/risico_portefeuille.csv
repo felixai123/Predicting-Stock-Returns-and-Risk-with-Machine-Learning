@@ -1,0 +1,5 @@
+,rendement_jaar,volatiliteit,sharpe_rf0,max_drawdown,info_ratio,omzet_per_maand
+gelijk gewicht,0.1661,0.1544,1.0798,-0.2602,,0.0256
+risico: laatste_maand,0.1462,0.1448,1.0206,-0.2421,-0.7886,0.1292
+risico: lineair,0.151,0.1467,1.0386,-0.2461,-0.8035,0.0487
+risico: lgbm,0.1524,0.1474,1.0423,-0.2468,-0.8125,0.0448
